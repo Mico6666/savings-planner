@@ -17,10 +17,9 @@
 
 ## 在线使用
 
-> 部署到 GitHub Pages 后，把下面这行换成你自己的网址：
 
 ```
-https://<你的GitHub用户名>.github.io/<仓库名>/
+[https://mico6666.github.io/savings-planner/]
 ```
 
 手机浏览器打开后，可通过「分享 → 添加到主屏幕」像 App 一样使用。
