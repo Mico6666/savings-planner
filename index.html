@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f3eadb">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="攒钱计划">
+  <meta name="description" content="通用攒钱计划与现金流预测工具">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='38' fill='%23b77436'/%3E%3Ccircle cx='90' cy='90' r='54' fill='%23fff8ed'/%3E%3Cpath d='M91 50v80M70 70h30a15 15 0 0 1 0 30H80a15 15 0 0 0 0 30h30' fill='none' stroke='%23b77436' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E">
+  <title>通用攒钱计划</title>
+  <style>
+    :root{color-scheme:light;--paper:#f7f1e7;--card:#fffaf2;--ink:#31271e;--muted:#7d6d5d;--line:#e8dac7;--gold:#b77436;--gold-dark:#85501f;--gold-soft:#efd5af;--green:#39745a;--green-bg:#e8f3ec;--red:#b24f43;--red-bg:#faece8;--shadow:0 12px 32px rgba(91,61,32,.08);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+    *{box-sizing:border-box}html{background:var(--paper);-webkit-text-size-adjust:100%}body{margin:0;min-width:0;color:var(--ink);background:radial-gradient(circle at 92% 1%,rgba(211,167,106,.22),transparent 25rem),var(--paper)}button,input,select,textarea{font:inherit;color:inherit}button,input[type=range],select{touch-action:manipulation}.shell{width:min(100%,760px);margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 12px max(34px,env(safe-area-inset-bottom));overflow:hidden}
+    header{padding:6px 4px 14px}.eyebrow{margin:0 0 4px;color:var(--gold-dark);font-size:11px;font-weight:850;letter-spacing:.14em}h1{margin:0;font-size:clamp(25px,7vw,34px);letter-spacing:-.05em}.subtitle{margin:6px 0 0;color:var(--muted);font-size:12px}.card{margin-bottom:13px;border:1px solid rgba(183,116,54,.13);border-radius:21px;background:rgba(255,250,242,.95);box-shadow:var(--shadow)}.section{padding:17px 14px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 14px}.section-title{display:flex;align-items:baseline;gap:7px;min-width:0}h2{margin:0;font-size:17px;letter-spacing:-.02em}.count{color:var(--muted);font-size:10px}.note{color:var(--muted);font-size:10px;line-height:1.5}
+    .btn{min-height:38px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:#fffdf8;color:var(--gold-dark);font-size:12px;font-weight:800;cursor:pointer}.btn.primary{border-color:var(--gold);background:var(--gold);color:#fffaf2}.btn.danger{color:var(--red)}.btn.small{min-height:31px;padding:5px 9px;border-radius:9px;font-size:11px}.btn.icon{width:34px;min-height:34px;padding:0;font-size:18px}.actions{display:flex;flex-wrap:wrap;gap:7px}.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-bottom:13px}.topbar select{width:100%;min-height:44px;padding:8px 34px 8px 12px;border:1px solid var(--line);border-radius:13px;background:#fffdf8;font-weight:800;outline:none}.top-actions{display:flex;gap:6px}
+    .hero{position:relative;padding:21px;overflow:hidden;background:linear-gradient(145deg,#fffaf2 0%,#f4dfbf 100%)}.hero:after{content:"";position:absolute;right:-42px;top:-45px;width:150px;height:150px;border:34px solid rgba(183,116,54,.09);border-radius:50%}.hero-label,.hero-money,.hero-time,.progress-head,.progress{position:relative;z-index:1}.hero-label{margin:0;color:var(--muted);font-size:12px}.hero-time{margin:4px 0 2px;color:var(--gold-dark);font-family:ui-serif,"Songti SC","STSong",serif;font-size:clamp(31px,9vw,48px);font-weight:800;letter-spacing:-.06em}.hero-time.long{font-size:clamp(25px,7vw,38px);letter-spacing:-.04em}.hero-money{margin:0;font-size:13px;font-weight:750}.progress-head{display:flex;justify-content:space-between;gap:10px;margin:20px 0 7px;color:var(--muted);font-size:10px;font-weight:750}.progress{height:10px;border-radius:999px;background:rgba(255,255,255,.72);box-shadow:inset 0 1px 2px rgba(91,61,32,.12);overflow:hidden}.progress i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#d4a05f,var(--gold))}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{display:block;margin:0 0 5px;color:var(--muted);font-size:10px;font-weight:800}.input,.field input,.field select,.field textarea{width:100%;min-height:42px;padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:#fffdf8;outline:none;font-size:13px;font-weight:650}.field textarea{min-height:90px;resize:vertical;line-height:1.6}.field input:focus,.field select:focus,.field textarea:focus,.input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(183,116,54,.12)}
+    .item-list{display:grid;gap:9px}.item{padding:12px;border:1px solid var(--line);border-radius:14px;background:#fffdf8}.item-top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(86px,.75fr) 34px;gap:7px}.item-row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.item input,.item select{width:100%;min-width:0;min-height:38px;padding:7px 8px;border:1px solid var(--line);border-radius:9px;background:#fffaf7;outline:none;font-size:12px}.item input:focus,.item select:focus{border-color:var(--gold)}.month-picker{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px;padding-top:9px;border-top:1px dashed var(--line)}.month-chip{position:relative}.month-chip input{position:absolute;opacity:0;pointer-events:none}.month-chip span{display:block;padding:5px 7px;border:1px solid var(--line);border-radius:8px;color:var(--muted);background:#fff;font-size:9px;font-weight:750;cursor:pointer}.month-chip input:checked+span{border-color:var(--gold);color:var(--gold-dark);background:#faead3}.empty{padding:22px 12px;border:1px dashed var(--line);border-radius:13px;color:var(--muted);font-size:12px;text-align:center}.hint{margin:8px 0 0;color:var(--muted);font-size:9px;line-height:1.6}
+    .chart-wrap{position:relative;height:215px;padding:13px 2px 29px}.chart-grid{position:absolute;inset:13px 0 29px;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),rgba(183,116,54,.09) 25%)}.target-line{position:absolute;left:0;right:0;z-index:2;border-top:1px dashed var(--gold-dark);pointer-events:none}.target-line span{position:absolute;right:2px;top:-17px;padding-left:4px;color:var(--gold-dark);background:var(--card);font-size:8px;font-weight:850}.bars{position:relative;z-index:1;display:flex;align-items:flex-end;gap:2px;height:100%}.bar-item{position:relative;display:flex;flex:1 1 0;align-items:flex-end;justify-content:center;height:100%;min-width:1px}.bar{width:100%;max-width:23px;min-height:2px;border-radius:4px 4px 1px 1px;background:var(--gold-soft)}.bar.hit{background:var(--gold)}.bar-label{position:absolute;bottom:-21px;left:50%;color:var(--muted);font-size:7px;white-space:nowrap;transform:translateX(-50%)}
+    .table-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:11px}table{width:100%;min-width:650px;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}th{padding:0 5px 9px;color:var(--muted);font-size:9px;font-weight:850;text-align:right}th:first-child,td:first-child{text-align:left}td{padding:10px 5px;border-top:1px solid var(--line);font-size:10px;font-weight:680;text-align:right;white-space:nowrap}tr.hit td{color:var(--gold-dark);background:rgba(239,213,175,.38)}.positive{color:var(--green)}.negative{color:var(--red)}.month-tag{display:block;margin-top:2px;color:var(--gold-dark);font-size:7px;font-weight:850}
+    .backup-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.privacy{margin:10px 0 0;color:var(--muted);font-size:10px;text-align:center}.empty-app{padding:45px 20px;text-align:center}.empty-app h2{font-size:22px}.empty-app p{color:var(--muted);font-size:12px;line-height:1.7}.hidden{display:none!important}
+    dialog{width:min(calc(100% - 24px),620px);max-height:calc(100% - 30px);padding:0;border:0;border-radius:20px;background:var(--card);box-shadow:0 24px 80px rgba(49,39,30,.3)}dialog::backdrop{background:rgba(49,39,30,.45);backdrop-filter:blur(2px)}.modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;border-bottom:1px solid var(--line)}.modal-head h2{font-size:16px}.modal-body{padding:14px 16px}.modal-body textarea{width:100%;min-height:260px;padding:10px;border:1px solid var(--line);border-radius:11px;background:#fffdf8;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;line-height:1.5;resize:vertical}.modal-actions{display:flex;justify-content:flex-end;gap:7px;padding:0 16px 16px}.toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:20;max-width:calc(100% - 28px);padding:9px 13px;border-radius:999px;color:#fff;background:rgba(49,39,30,.9);font-size:11px;font-weight:750;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}
+    .view-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:13px;padding:4px;border:1px solid var(--line);border-radius:15px;background:rgba(255,250,242,.78)}.view-tab{min-height:40px;border:0;border-radius:11px;color:var(--muted);background:transparent;font-size:12px;font-weight:850;cursor:pointer}.view-tab.active{color:#fffaf2;background:var(--gold);box-shadow:0 5px 14px rgba(133,80,31,.18)}.detail-view{width:min(100%,760px);margin:0 auto}.overview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.overview-toolbar p{margin:0;color:var(--muted);font-size:11px}.summary-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:13px}.summary-box{padding:15px 10px;border:1px solid rgba(183,116,54,.13);border-radius:16px;background:rgba(255,250,242,.95);box-shadow:var(--shadow)}.summary-box span{display:block;margin-bottom:5px;color:var(--muted);font-size:9px;font-weight:800}.summary-box strong{display:block;color:var(--gold-dark);font-size:clamp(15px,4vw,23px);line-height:1.1;font-variant-numeric:tabular-nums}.plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:13px}.plan-card{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;min-width:0;padding:13px;border:1px solid rgba(183,116,54,.14);border-radius:17px;background:rgba(255,250,242,.96);box-shadow:var(--shadow);cursor:pointer;text-align:left;transition:transform .18s ease}.plan-card:hover,.plan-card:focus-visible{transform:translateY(-2px);box-shadow:0 15px 35px rgba(91,61,32,.13);outline:2px solid rgba(183,116,54,.25);outline-offset:2px}.ring{display:grid;width:68px;height:68px;place-items:center;border-radius:50%;background:conic-gradient(var(--gold) var(--ring),var(--gold-soft) 0);position:relative}.ring:before{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--card)}.ring strong{position:relative;z-index:1;color:var(--gold-dark);font-size:12px}.plan-card h3{margin:0 0 5px;overflow:hidden;font-size:13px;text-overflow:ellipsis;white-space:nowrap}.plan-hit{margin:0 0 6px;color:var(--gold-dark);font-size:10px;font-weight:800}.plan-numbers{display:grid;gap:3px;color:var(--muted);font-size:9px}.plan-numbers b{color:var(--ink);font-size:10px}.viz-card{padding:16px 10px}.viz-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 5px 10px}.viz-head h2{font-size:16px}.svg-chart{position:relative;width:100%;min-height:0;overflow:hidden}.svg-chart svg{display:block;width:100%;height:auto;overflow:visible}.chart-tooltip{position:absolute;z-index:4;min-width:130px;max-width:220px;padding:8px 9px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:rgba(255,250,242,.97);box-shadow:var(--shadow);font-size:9px;line-height:1.55;opacity:0;pointer-events:none;transform:translate(-50%,-105%);transition:opacity .15s}.chart-tooltip.show{opacity:1}.chart-legend{display:flex;flex-wrap:wrap;gap:7px 12px;padding:8px 5px 0;color:var(--muted);font-size:9px}.legend-item{display:flex;align-items:center;gap:5px;min-width:0}.legend-dot{width:9px;height:9px;flex:0 0 auto;border-radius:50%}.chart-empty{display:grid;min-height:220px;place-items:center;color:var(--muted);font-size:11px}.single-chart .chart-tooltip{max-width:160px}.chart-description{margin:7px 5px 0;color:var(--muted);font-size:9px;line-height:1.5}
+    @media(min-width:560px){.shell{width:min(100%,1080px);padding-left:20px;padding-right:20px}.section{padding:21px}.form-grid{grid-template-columns:repeat(4,1fr)}.field.full{grid-column:1/-1}.item-top{grid-template-columns:minmax(0,1.4fr) minmax(100px,.7fr) 34px}.month-chip span{font-size:10px}.bar-label{font-size:8px}.plan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.plan-card{grid-template-columns:76px minmax(0,1fr);padding:15px}.ring{width:74px;height:74px}.summary-box{padding:17px 15px}}
+    @media(max-width:370px){.summary-strip{grid-template-columns:1fr}.plan-grid{grid-template-columns:1fr}.plan-card{grid-template-columns:74px minmax(0,1fr)}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header><p class="eyebrow">SAVINGS PLANNER</p><h1>通用攒钱计划</h1><p class="subtitle">把目标拆进每个月，看看什么时候能够到达。</p></header>
+    <nav class="view-tabs" aria-label="视图切换"><button class="view-tab active" data-view="overview" aria-selected="true">总览</button><button class="view-tab" data-view="detail" aria-selected="false">单个计划</button></nav>
+
+    <div id="overviewView">
+      <div class="overview-toolbar"><p>同时查看所有目标的进度与走势</p><button class="btn small primary" id="overviewNew">＋ 新建计划</button></div>
+      <div class="summary-strip" id="summaryStrip"></div>
+      <div class="plan-grid" id="planGrid"></div>
+      <section class="card viz-card"><div class="viz-head"><h2>多计划资产走势</h2><span class="note">点击月份查看数值</span></div><div class="svg-chart" id="overviewChart" aria-label="多计划累计资产对比折线图"></div><div class="chart-legend" id="overviewLegend"></div><p class="chart-description" id="overviewDescription"></p></section>
+      <div id="overviewEmpty" class="card empty-app hidden"><h2>新建你的第一个攒钱计划</h2><p>创建计划后，这里会同时展示所有目标的进度和走势。</p><button class="btn primary" id="overviewEmptyNew">新建计划</button></div>
+    </div>
+
+    <div id="detailView" class="detail-view hidden">
+    <div class="topbar">
+      <select id="planSelect" aria-label="切换攒钱计划"></select>
+      <div class="top-actions"><button class="btn icon" id="newPlan" title="新建计划">＋</button><button class="btn icon danger" id="deletePlan" title="删除当前计划">×</button></div>
+    </div>
+
+    <div id="emptyApp" class="card empty-app hidden"><h2>新建你的第一个攒钱计划</h2><p>设置目标、收入、支出和还款，App 会自动预测达标月份。</p><button class="btn primary" id="emptyNew">新建计划</button></div>
+
+    <div id="appContent">
+      <section class="card hero" aria-labelledby="result-title">
+        <p class="hero-label" id="result-title">预计达标时间</p><p class="hero-time" id="hitTime">计算中</p><p class="hero-money" id="hitMoney"></p>
+        <div class="progress-head"><span>计划期末进度</span><span id="progressText">0%</span></div><div class="progress" role="progressbar" aria-label="目标进度"><i id="progressBar"></i></div>
+      </section>
+
+      <section class="card section">
+        <div class="section-head"><div class="section-title"><h2>目标设置</h2></div><button class="btn small" id="clearPlan">清空重来</button></div>
+        <div class="form-grid" id="planFields">
+          <div class="field full"><label for="planName">计划名称</label><input id="planName" data-plan-key="名称" type="text" maxlength="40"></div>
+          <div class="field"><label for="target">目标金额</label><input id="target" data-plan-key="目标金额" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="assets">起始资产</label><input id="assets" data-plan-key="起始资产" type="number" min="0" step="0.01" inputmode="decimal"></div>
+          <div class="field"><label for="startMonth">起始月份</label><input id="startMonth" data-plan-key="起始月份" type="month"></div>
+          <div class="field"><label for="monthCount">计算月数</label><input id="monthCount" data-plan-key="计算月数" type="number" min="1" max="120" step="1" inputmode="numeric"></div>
+        </div>
+      </section>
+
+      <section class="card section"><div class="section-head"><div class="section-title"><h2>收入管理</h2><span class="count" id="incomeCount"></span></div><button class="btn small primary" data-add="收入项">＋ 添加收入</button></div><div class="item-list" id="incomeList"></div></section>
+      <section class="card section"><div class="section-head"><div class="section-title"><h2>支出管理</h2><span class="count" id="expenseCount"></span></div><button class="btn small primary" data-add="支出项">＋ 添加支出</button></div><div class="item-list" id="expenseList"></div></section>
+      <section class="card section"><div class="section-head"><div class="section-title"><h2>还款管理</h2><span class="count" id="debtCount"></span></div><button class="btn small primary" data-add="还款项">＋ 添加还款</button></div><div class="item-list" id="debtList"></div><p class="hint">逐月填写适合金额变化的还款；分期模式会按起始月、每期金额和期数自动展开。</p></section>
+
+      <section class="card section"><div class="section-head"><div class="section-title"><h2>资产增长</h2></div><span class="note">渐变面积 · 达标点高亮</span></div><div class="svg-chart single-chart" id="chart" aria-label="逐月累计资产折线图"></div><p class="chart-description" id="singleDescription"></p></section>
+      <section class="card section"><div class="section-head"><div class="section-title"><h2>逐月时间表</h2></div><span class="note">左右滑动查看完整数据</span></div><div class="table-scroll"><table><thead><tr><th>月份</th><th>收入</th><th>支出</th><th>还款</th><th>结余</th><th>累计</th></tr></thead><tbody id="timeline"></tbody></table></div></section>
+
+      <section class="card section"><div class="section-head"><div class="section-title"><h2>给自己的提醒</h2></div><span class="note">可选</span></div><div class="field"><textarea id="notes" data-plan-key="备注" placeholder="写下计划、规则或提醒……"></textarea></div></section>
+      <section class="card section"><div class="section-head"><div class="section-title"><h2>备份与迁移</h2></div></div><div class="backup-grid"><button class="btn" id="exportData">导出全部计划</button><button class="btn" id="importData">导入计划 JSON</button></div><p class="privacy">数据仅存本机，不上传。导出 JSON 可用于换手机或备份。</p></section>
+    </div>
+    </div>
+  </main>
+
+  <dialog id="dataDialog"><div class="modal-head"><h2 id="dialogTitle">导出计划</h2><button class="btn icon" id="closeDialog">×</button></div><div class="modal-body"><textarea id="jsonText" spellcheck="false"></textarea><p class="hint" id="dialogHint"></p></div><div class="modal-actions"><button class="btn" id="copyJson">复制</button><button class="btn primary hidden" id="confirmImport">确认导入</button></div></dialog>
+  <div class="toast" id="toast"></div>
+
+  <script>
+  (() => {
+    "use strict";
+    const STORAGE_KEY = "universal-savings-app-v1";
+    const DEMO_PRIVACY_KEY = "universal-savings-demo-fully-sanitized-v2";
+    const demoPlan = {
+      id:"demo-general",名称:"周末旅行基金（虚构示例）",目标金额:18000,起始资产:2500,起始月份:"2026-07",计算月数:18,
+      备注:"这是一套完全虚构的演示数据，仅用于展示 App 功能，不代表任何人的真实财务情况。",
+      收入项:[
+        {名称:"每月计划储蓄",金额:1200,频率类型:"every",适用月份:[]},
+        {名称:"虚构项目奖金",金额:1800,频率类型:"once",适用月份:5},
+        {名称:"节日礼金示例",金额:600,频率类型:"months",适用月份:[1,7,13]}
+      ],
+      支出项:[
+        {名称:"旅行装备示例",金额:900,频率类型:"once",适用月份:2},
+        {名称:"年度订阅示例",金额:500,频率类型:"months",适用月份:[4,16]}
+      ],
+      还款项:[{名称:"虚构分期",模式:"installment",分期:{起始月偏移:1,每期金额:300,期数:4},逐月金额:{}}]
+    };
+    const clone = value => JSON.parse(JSON.stringify(value));
+    const money = new Intl.NumberFormat("zh-CN",{maximumFractionDigits:2});
+    const els = Object.fromEntries(["planSelect","emptyApp","appContent","hitTime","hitMoney","progressText","progressBar","incomeList","expenseList","debtList","incomeCount","expenseCount","debtCount","chart","timeline","notes","dataDialog","dialogTitle","jsonText","dialogHint","copyJson","confirmImport","toast","overviewView","detailView","summaryStrip","planGrid","overviewChart","overviewLegend","overviewDescription","overviewEmpty","singleDescription"].map(id=>[id,document.getElementById(id)]));
+    const planColors=["#b77436","#c89a5a","#9c6a3a","#d8b888","#85501f","#b98b63"];
+    let state = loadState();
+    let viewMode="overview";
+    let toastTimer;
+
+    function loadState(){
+      localStorage.removeItem("camera-savings-settings-v1");
+      try{
+        const parsed=JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if(parsed&&Array.isArray(parsed.plans)){
+          const demoIndex=parsed.plans.findIndex(p=>p?.id==="demo-camera"||p?.id==="demo-general");
+          if(demoIndex>=0&&!localStorage.getItem(DEMO_PRIVACY_KEY)){
+            const oldId=parsed.plans[demoIndex].id;
+            parsed.plans[demoIndex]=clone(demoPlan);
+            if(parsed.activeId===oldId)parsed.activeId=demoPlan.id;
+            localStorage.setItem(STORAGE_KEY,JSON.stringify(parsed));
+            localStorage.setItem(DEMO_PRIVACY_KEY,"1");
+          }
+          return normalizeState(parsed);
+        }
+      }catch(_){}
+      localStorage.setItem(DEMO_PRIVACY_KEY,"1");
+      return {version:1,activeId:demoPlan.id,plans:[clone(demoPlan)]};
+    }
+    function normalizeState(raw){
+      const plans=raw.plans.filter(Boolean).map(normalizePlan);
+      return {version:1,activeId:plans.some(p=>p.id===raw.activeId)?raw.activeId:plans[0]?.id||null,plans};
+    }
+    function normalizePlan(p){
+      return {id:String(p.id||uid()),名称:String(p.名称||"未命名计划"),目标金额:num(p.目标金额),起始资产:num(p.起始资产),起始月份:/^\d{4}-\d{2}$/.test(p.起始月份)?p.起始月份:currentMonth(),计算月数:clampInt(p.计算月数,1,120,24),收入项:Array.isArray(p.收入项)?p.收入项:[],支出项:Array.isArray(p.支出项)?p.支出项:[],还款项:Array.isArray(p.还款项)?p.还款项:[],备注:String(p.备注||"")};
+    }
+    function save(){localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
+    function uid(){return "plan-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7)}
+    function num(v){const n=Number(v);return Number.isFinite(n)?n:0}
+    function clampInt(v,min,max,fallback){const n=Math.round(Number(v));return Number.isFinite(n)?Math.min(max,Math.max(min,n)):fallback}
+    function currentMonth(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}
+    function activePlan(){return state.plans.find(p=>p.id===state.activeId)||null}
+    function monthKey(start,offset){const [y,m]=start.split("-").map(Number);const d=new Date(y,m-1+offset,1);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`}
+    function monthLabel(key){const [y,m]=key.split("-");return `${y}.${Number(m)}`}
+    function monthLong(key){const [y,m]=key.split("-");return `${y}年${Number(m)}月`}
+    function applies(item,index){return item.频率类型==="every"||(item.频率类型==="once"&&Number(item.适用月份)===index)||(item.频率类型==="months"&&Array.isArray(item.适用月份)&&item.适用月份.map(Number).includes(index))}
+    function debtAt(item,index){if(item.模式==="installment"){const x=item.分期||{};return index>=num(x.起始月偏移)&&index<num(x.起始月偏移)+num(x.期数)?num(x.每期金额):0}return num((item.逐月金额||{})[index])}
+    function calculate(plan){
+      let cumulative=num(plan.起始资产);
+      return Array.from({length:clampInt(plan.计算月数,1,120,24)},(_,index)=>{
+        const income=plan.收入项.reduce((s,x)=>s+(applies(x,index)?num(x.金额):0),0);
+        const expense=plan.支出项.reduce((s,x)=>s+(applies(x,index)?num(x.金额):0),0);
+        const debt=plan.还款项.reduce((s,x)=>s+debtAt(x,index),0);
+        const net=income-expense-debt;cumulative+=net;
+        return {index,key:monthKey(plan.起始月份,index),income,expense,debt,net,cumulative};
+      });
+    }
+    function emptyPlan(){
+      return {id:uid(),名称:"我的攒钱计划",目标金额:10000,起始资产:0,起始月份:currentMonth(),计算月数:24,收入项:[],支出项:[],还款项:[],备注:""};
+    }
+    function frequencyOptions(value){return [["every","每月固定"],["months","仅指定月份"],["once","一次性"]].map(([v,t])=>`<option value="${v}" ${value===v?"selected":""}>${t}</option>`).join("")}
+    function modeOptions(value){return [["perMonth","逐月填写"],["installment","固定分期"]].map(([v,t])=>`<option value="${v}" ${value===v?"selected":""}>${t}</option>`).join("")}
+    function monthPicker(item,itemIndex,kind,plan){
+      const count=plan.计算月数;
+      if(item.频率类型==="every") return "";
+      const selected=item.频率类型==="once"?[Number(item.适用月份)]:Array.isArray(item.适用月份)?item.适用月份.map(Number):[];
+      return `<div class="month-picker">${Array.from({length:count},(_,i)=>`<label class="month-chip"><input type="${item.频率类型==="once"?"radio":"checkbox"}" name="${kind}-${itemIndex}" data-kind="${kind}" data-index="${itemIndex}" data-month="${i}" ${selected.includes(i)?"checked":""}><span>${monthLabel(monthKey(plan.起始月份,i))}</span></label>`).join("")}</div>`;
+    }
+    function renderCashItems(kind,root,items,plan){
+      root.innerHTML=items.length?items.map((item,i)=>`<div class="item"><div class="item-top"><input data-kind="${kind}" data-index="${i}" data-key="名称" value="${esc(item.名称||"")}" aria-label="${kind}名称"><input data-kind="${kind}" data-index="${i}" data-key="金额" type="number" min="0" step="0.01" inputmode="decimal" value="${num(item.金额)}" aria-label="${kind}金额"><button class="btn icon danger" data-remove="${kind}" data-index="${i}" aria-label="删除">×</button></div><div class="item-row"><select data-kind="${kind}" data-index="${i}" data-key="频率类型" aria-label="频率">${frequencyOptions(item.频率类型)}</select><div class="note">${item.频率类型==="every"?"每个月都会计入":item.频率类型==="once"?"请选择发生月份":"请选择生效月份"}</div></div>${monthPicker(item,i,kind,plan)}</div>`).join(""):`<div class="empty">还没有${kind==="收入项"?"收入":"支出"}项，点击右上角添加</div>`;
+    }
+    function renderDebts(items,plan){
+      els.debtList.innerHTML=items.length?items.map((item,i)=>{
+        const installment=item.分期||{起始月偏移:0,每期金额:0,期数:1};
+        const detail=item.模式==="installment"
+          ?`<div class="item-row"><input data-kind="还款项" data-index="${i}" data-sub="分期" data-key="起始月偏移" type="number" min="0" max="${plan.计算月数-1}" value="${num(installment.起始月偏移)}" aria-label="起始月偏移"><input data-kind="还款项" data-index="${i}" data-sub="分期" data-key="每期金额" type="number" min="0" step="0.01" value="${num(installment.每期金额)}" aria-label="每期金额"></div><div class="item-row"><input data-kind="还款项" data-index="${i}" data-sub="分期" data-key="期数" type="number" min="1" value="${num(installment.期数)}" aria-label="期数"><span class="note">偏移 0 表示 ${monthLabel(plan.起始月份)}</span></div>`
+          :`<div class="month-picker">${Array.from({length:plan.计算月数},(_,m)=>`<label class="field"><span>${monthLabel(monthKey(plan.起始月份,m))}</span><input data-kind="还款项" data-index="${i}" data-sub="逐月金额" data-key="${m}" type="number" min="0" step="0.01" value="${num((item.逐月金额||{})[m])}" inputmode="decimal"></label>`).join("")}</div>`;
+        return `<div class="item"><div class="item-top"><input data-kind="还款项" data-index="${i}" data-key="名称" value="${esc(item.名称||"")}" aria-label="还款名称"><select data-kind="还款项" data-index="${i}" data-key="模式">${modeOptions(item.模式)}</select><button class="btn icon danger" data-remove="还款项" data-index="${i}" aria-label="删除">×</button></div>${detail}</div>`;
+      }).join(""):`<div class="empty">还没有还款项，点击右上角添加</div>`;
+    }
+    function render(){
+      const p=activePlan();
+      els.planSelect.innerHTML=state.plans.map(x=>`<option value="${x.id}" ${x.id===state.activeId?"selected":""}>${esc(x.名称)}</option>`).join("");
+      renderOverview();
+      const empty=!p;els.emptyApp.classList.toggle("hidden",!empty);els.appContent.classList.toggle("hidden",empty);document.getElementById("deletePlan").disabled=empty;if(empty)return;
+      document.querySelectorAll("[data-plan-key]").forEach(input=>input.value=p[input.dataset.planKey]??"");
+      renderCashItems("收入项",els.incomeList,p.收入项,p);renderCashItems("支出项",els.expenseList,p.支出项,p);renderDebts(p.还款项,p);
+      els.incomeCount.textContent=`${p.收入项.length} 项`;els.expenseCount.textContent=`${p.支出项.length} 项`;els.debtCount.textContent=`${p.还款项.length} 项`;
+      const rows=calculate(p);renderResult(p,rows);renderChart(p,rows);renderTable(p,rows);
+    }
+    function renderOutputs(){
+      const p=activePlan();if(!p)return;
+      const rows=calculate(p);renderResult(p,rows);renderChart(p,rows);renderTable(p,rows);renderOverview();
+    }
+    function renderResult(p,rows){
+      const hit=rows.find(r=>r.cumulative>=p.目标金额),ending=rows.at(-1)?.cumulative??p.起始资产,percent=p.目标金额>0?ending/p.目标金额*100:100;
+      els.hitTime.textContent=hit?monthLong(hit.key):"未达标，调整收支再看";els.hitTime.classList.toggle("long",!hit);
+      els.hitMoney.textContent=hit?`首次达到 ¥${money.format(hit.cumulative)}`:`期末预计 ¥${money.format(ending)}，还差 ¥${money.format(Math.max(0,p.目标金额-ending))}`;
+      els.progressText.textContent=`${money.format(Math.max(0,percent))}% · ¥${money.format(ending)} / ¥${money.format(p.目标金额)}`;els.progressBar.style.width=`${Math.min(100,Math.max(0,percent))}%`;
+    }
+    function renderChart(p,rows){
+      if(!rows.length){els.chart.innerHTML='<div class="chart-empty">暂无可绘制数据</div>';return}
+      const W=700,H=340,pad={l:52,r:18,t:28,b:42},values=rows.map(r=>r.cumulative),min=Math.min(0,...values),max=Math.max(p.目标金额,...values,1)*1.08;
+      const x=i=>pad.l+(rows.length===1?0:(W-pad.l-pad.r)*i/(rows.length-1)),y=v=>pad.t+(H-pad.t-pad.b)*(max-v)/(max-min||1);
+      const points=rows.map((r,i)=>({x:x(i),y:y(r.cumulative),row:r})),line=smoothPath(points),area=`${line} L ${points.at(-1).x} ${H-pad.b} L ${points[0].x} ${H-pad.b} Z`,hitIndex=rows.findIndex(r=>r.cumulative>=p.目标金额),labelIndexes=[0,rows.length-1,hitIndex].filter((v,i,a)=>v>=0&&a.indexOf(v)===i);
+      const grid=Array.from({length:5},(_,i)=>{const yy=pad.t+(H-pad.t-pad.b)*i/4,v=max-(max-min)*i/4;return `<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="#e8dac7" stroke-width="1"/><text x="${pad.l-7}" y="${yy+3}" text-anchor="end" fill="#7d6d5d" font-size="9">${compact(v)}</text>`}).join("");
+      const targetY=y(p.目标金额),id=`grad-${String(p.id).replace(/[^a-zA-Z0-9]/g,"")}`;
+      els.chart.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.名称)}资产增长折线图"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#b77436" stop-opacity=".34"/><stop offset="100%" stop-color="#b77436" stop-opacity=".02"/></linearGradient></defs>${grid}<line x1="${pad.l}" y1="${targetY}" x2="${W-pad.r}" y2="${targetY}" stroke="#85501f" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${W-pad.r}" y="${targetY-7}" text-anchor="end" fill="#85501f" font-size="9" font-weight="700">目标 ${compact(p.目标金额)}</text><path d="${area}" fill="url(#${id})"/><path d="${line}" fill="none" stroke="#b77436" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${points.map((pt,i)=>`<circle cx="${pt.x}" cy="${pt.y}" r="${i===hitIndex?5:2.4}" fill="${i===hitIndex?"#85501f":"#b77436"}" stroke="#fffaf2" stroke-width="${i===hitIndex?3:1}"/>`).join("")}${labelIndexes.map(i=>`<text x="${points[i].x}" y="${Math.max(13,points[i].y-11)}" text-anchor="${i===0?"start":i===rows.length-1?"end":"middle"}" fill="#85501f" font-size="9" font-weight="700">${compact(rows[i].cumulative)}</text>`).join("")}${points.map((pt,i)=>`<circle data-single-point="${i}" cx="${pt.x}" cy="${pt.y}" r="14" fill="transparent" tabindex="0"/>`).join("")}${axisLabels(rows,x,H,pad)}</svg><div class="chart-tooltip"></div>`;
+      bindSingleTooltip(rows,points,W,H);
+      els.singleDescription.textContent=`${p.名称}从 ${monthLong(rows[0].key)} 至 ${monthLong(rows.at(-1).key)}，期末预计资产 ¥${money.format(rows.at(-1).cumulative)}。`;
+    }
+    function compact(value){
+      const n=num(value),abs=Math.abs(n);
+      if(abs>=10000)return `${money.format(n/10000)}万`;
+      return money.format(n);
+    }
+    function smoothPath(points){
+      if(!points.length)return "";
+      if(points.length===1)return `M ${points[0].x} ${points[0].y}`;
+      let d=`M ${points[0].x} ${points[0].y}`;
+      for(let i=1;i<points.length;i++){
+        const prev=points[i-1],cur=points[i],midX=(prev.x+cur.x)/2;
+        d+=` C ${midX} ${prev.y}, ${midX} ${cur.y}, ${cur.x} ${cur.y}`;
+      }
+      return d;
+    }
+    function axisLabels(rows,x,H,pad){
+      const every=Math.max(1,Math.ceil(rows.length/7));
+      return rows.map((r,i)=>(i%every===0||i===rows.length-1)?`<text x="${x(i)}" y="${H-12}" text-anchor="${i===0?"start":i===rows.length-1?"end":"middle"}" fill="#7d6d5d" font-size="8">${monthLabel(r.key).replace("20","")}</text>`:"").join("");
+    }
+    function positionTooltip(root,tooltip,x,y,W,H,html){
+      tooltip.innerHTML=html;tooltip.style.left=`${Math.min(85,Math.max(15,x/W*100))}%`;tooltip.style.top=`${Math.max(18,y/H*100)}%`;tooltip.classList.add("show");
+    }
+    function bindSingleTooltip(rows,points,W,H){
+      const tooltip=els.chart.querySelector(".chart-tooltip");
+      els.chart.querySelectorAll("[data-single-point]").forEach(node=>{
+        const show=()=>{const i=Number(node.dataset.singlePoint),r=rows[i],pt=points[i];positionTooltip(els.chart,tooltip,pt.x,pt.y,W,H,`<b>${monthLong(r.key)}</b><br>累计资产：¥${money.format(r.cumulative)}<br>当月结余：${r.net>=0?"+":"−"}¥${money.format(Math.abs(r.net))}`)};
+        node.addEventListener("pointerenter",show);node.addEventListener("click",show);node.addEventListener("focus",show);node.addEventListener("pointerleave",()=>tooltip.classList.remove("show"));node.addEventListener("blur",()=>tooltip.classList.remove("show"));
+      });
+    }
+    function renderOverview(){
+      const noPlans=state.plans.length===0;
+      els.overviewEmpty.classList.toggle("hidden",!noPlans);els.summaryStrip.classList.toggle("hidden",noPlans);els.planGrid.classList.toggle("hidden",noPlans);els.overviewChart.closest(".viz-card").classList.toggle("hidden",noPlans);
+      if(noPlans)return;
+      const summaries=state.plans.map((plan,index)=>{const rows=calculate(plan),ending=rows.at(-1)?.cumulative??plan.起始资产,hit=rows.find(r=>r.cumulative>=plan.目标金额);return {plan,rows,ending,hit,color:planColors[index%planColors.length]}});
+      const totalTarget=summaries.reduce((s,x)=>s+num(x.plan.目标金额),0),totalEnding=summaries.reduce((s,x)=>s+x.ending,0),overall=totalTarget>0?totalEnding/totalTarget*100:100;
+      els.summaryStrip.innerHTML=`<div class="summary-box"><span>所有计划目标总额</span><strong>¥${compact(totalTarget)}</strong></div><div class="summary-box"><span>当前预计可攒总额</span><strong>¥${compact(totalEnding)}</strong></div><div class="summary-box"><span>整体计划进度</span><strong>${money.format(Math.max(0,overall))}%</strong></div>`;
+      els.planGrid.innerHTML=summaries.map(({plan,ending,hit})=>{const percent=plan.目标金额>0?ending/plan.目标金额*100:100,ring=Math.min(100,Math.max(0,percent));return `<button class="plan-card" data-plan-open="${plan.id}" aria-label="打开${esc(plan.名称)}"><span class="ring" style="--ring:${ring}%" role="img" aria-label="${esc(plan.名称)}进度 ${money.format(Math.max(0,percent))}%"><strong>${money.format(Math.max(0,percent))}%</strong></span><div><h3>${esc(plan.名称)}</h3><p class="plan-hit">${hit?monthLong(hit.key):"计划期内未达标"}</p><div class="plan-numbers"><span>目标 <b>¥${compact(plan.目标金额)}</b></span><span>期末预计 <b>¥${compact(ending)}</b></span></div></div></button>`}).join("");
+      renderOverviewChart(summaries);
+    }
+    function renderOverviewChart(summaries){
+      const allMonths=[...new Set(summaries.flatMap(s=>s.rows.map(r=>r.key)))].sort();
+      if(!allMonths.length){els.overviewChart.innerHTML='<div class="chart-empty">暂无可绘制数据</div>';els.overviewLegend.innerHTML="";return}
+      const W=760,H=360,pad={l:58,r:20,t:28,b:44},allValues=summaries.flatMap(s=>s.rows.map(r=>r.cumulative)),min=Math.min(0,...allValues),max=Math.max(...allValues,1)*1.1;
+      const x=i=>pad.l+(allMonths.length===1?0:(W-pad.l-pad.r)*i/(allMonths.length-1)),y=v=>pad.t+(H-pad.t-pad.b)*(max-v)/(max-min||1);
+      const grid=Array.from({length:5},(_,i)=>{const yy=pad.t+(H-pad.t-pad.b)*i/4,v=max-(max-min)*i/4;return `<line x1="${pad.l}" y1="${yy}" x2="${W-pad.r}" y2="${yy}" stroke="#e8dac7"/><text x="${pad.l-7}" y="${yy+3}" text-anchor="end" fill="#7d6d5d" font-size="9">${compact(v)}</text>`}).join("");
+      const series=summaries.map(s=>{const pts=s.rows.map(r=>({x:x(allMonths.indexOf(r.key)),y:y(r.cumulative),row:r})),hitIndex=s.rows.findIndex(r=>r.cumulative>=s.plan.目标金额);return {...s,pts,hitIndex}});
+      const hitWidth=(W-pad.l-pad.r)/Math.max(1,allMonths.length-1);
+      els.overviewChart.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="所有攒钱计划累计资产对比折线图">${grid}${series.map(s=>`<path d="${smoothPath(s.pts)}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity=".94"/>${s.hitIndex>=0?`<circle cx="${s.pts[s.hitIndex].x}" cy="${s.pts[s.hitIndex].y}" r="6" fill="${s.color}" stroke="#fffaf2" stroke-width="3"/>`:""}`).join("")}${allMonths.map((m,i)=>`<rect data-overview-month="${i}" x="${Math.max(pad.l,x(i)-hitWidth/2)}" y="${pad.t}" width="${Math.max(12,hitWidth)}" height="${H-pad.t-pad.b}" fill="transparent" tabindex="0"/>`).join("")}${axisLabels(allMonths.map(key=>({key})),x,H,pad)}</svg><div class="chart-tooltip"></div>`;
+      els.overviewLegend.innerHTML=series.map(s=>`<span class="legend-item"><i class="legend-dot" style="background:${s.color}"></i>${esc(s.plan.名称)}</span>`).join("");
+      els.overviewDescription.textContent=`对比 ${summaries.length} 个计划从 ${monthLong(allMonths[0])} 至 ${monthLong(allMonths.at(-1))} 的累计资产走势；圆点表示该计划首次达标。`;
+      const tooltip=els.overviewChart.querySelector(".chart-tooltip");
+      els.overviewChart.querySelectorAll("[data-overview-month]").forEach(node=>{
+        const show=()=>{const i=Number(node.dataset.overviewMonth),key=allMonths[i],items=series.map(s=>({s,row:s.rows.find(r=>r.key===key)})).filter(x=>x.row),html=`<b>${monthLong(key)}</b><br>${items.map(x=>`<span style="color:${x.s.color}">●</span> ${esc(x.s.plan.名称)}：¥${money.format(x.row.cumulative)}`).join("<br>")}`;positionTooltip(els.overviewChart,tooltip,x(i),80,W,H,html)};
+        node.addEventListener("pointerenter",show);node.addEventListener("click",show);node.addEventListener("focus",show);node.addEventListener("pointerleave",()=>tooltip.classList.remove("show"));node.addEventListener("blur",()=>tooltip.classList.remove("show"));
+      });
+    }
+    function setView(mode){
+      viewMode=mode;els.overviewView.classList.toggle("hidden",mode!=="overview");els.detailView.classList.toggle("hidden",mode!=="detail");
+      document.querySelectorAll("[data-view]").forEach(button=>{const active=button.dataset.view===mode;button.classList.toggle("active",active);button.setAttribute("aria-selected",String(active))});
+      if(mode==="overview")renderOverview();
+    }
+    function renderTable(p,rows){
+      const hit=rows.findIndex(r=>r.cumulative>=p.目标金额);
+      els.timeline.innerHTML=rows.map((r,i)=>`<tr class="${i===hit?"hit":""}"><td>${monthLabel(r.key)}${i===hit?'<span class="month-tag">已达标</span>':""}</td><td>${money.format(r.income)}</td><td>−${money.format(r.expense)}</td><td>−${money.format(r.debt)}</td><td class="${r.net>=0?"positive":"negative"}">${r.net>=0?"+":"−"}${money.format(Math.abs(r.net))}</td><td>${money.format(r.cumulative)}</td></tr>`).join("");
+    }
+    function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+    function toast(text){els.toast.textContent=text;els.toast.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>els.toast.classList.remove("show"),1800)}
+    function commit(message){save();render();if(message)toast(message)}
+    function updateItem(input){
+      const p=activePlan(),kind=input.dataset.kind,index=Number(input.dataset.index),item=p[kind]?.[index];if(!item)return;
+      let needsFullRender=false;
+      if(input.dataset.month!==undefined){
+        const m=Number(input.dataset.month);
+        if(item.频率类型==="once")item.适用月份=m;
+        else{const set=new Set(Array.isArray(item.适用月份)?item.适用月份.map(Number):[]);input.checked?set.add(m):set.delete(m);item.适用月份=[...set].sort((a,b)=>a-b)}
+        needsFullRender=true;
+      }else if(input.dataset.sub){item[input.dataset.sub]=item[input.dataset.sub]||{};item[input.dataset.sub][input.dataset.key]=input.type==="number"?num(input.value):input.value}
+      else{item[input.dataset.key]=input.type==="number"?num(input.value):input.value;if(input.dataset.key==="频率类型"){item.适用月份=input.value==="months"?[]:input.value==="once"?0:[];needsFullRender=true}if(input.dataset.key==="模式"){item.逐月金额=item.逐月金额||{};item.分期=item.分期||{起始月偏移:0,每期金额:0,期数:1};needsFullRender=true}}
+      save();needsFullRender?render():renderOutputs();
+    }
+    document.addEventListener("input",e=>{
+      const input=e.target,p=activePlan();if(!p)return;
+      if(input.dataset.planKey){if(input.dataset.planKey==="起始月份"||input.dataset.planKey==="计算月数")return;let v=input.value;if(input.type==="number")v=num(v);p[input.dataset.planKey]=v;save();if(input.dataset.planKey==="名称")els.planSelect.options[els.planSelect.selectedIndex].textContent=v||"未命名计划";renderOutputs();return}
+      if(input.dataset.kind)updateItem(input);
+    });
+    document.addEventListener("change",e=>{
+      const input=e.target,p=activePlan();if(!p||!input.dataset.planKey||!["起始月份","计算月数"].includes(input.dataset.planKey))return;
+      p[input.dataset.planKey]=input.dataset.planKey==="计算月数"?clampInt(input.value,1,120,24):input.value;save();render();
+    });
+    document.addEventListener("click",e=>{
+      const add=e.target.dataset.add,remove=e.target.dataset.remove,p=activePlan();
+      if(add&&p){if(add==="还款项")p[add].push({名称:"新还款",模式:"installment",分期:{起始月偏移:0,每期金额:0,期数:1},逐月金额:{}});else p[add].push({名称:add==="收入项"?"新收入":"新支出",金额:0,频率类型:"every",适用月份:[]});commit("已添加");}
+      if(remove&&p){p[remove].splice(Number(e.target.dataset.index),1);commit("已删除");}
+      const planCard=e.target.closest?.("[data-plan-open]");
+      if(planCard){state.activeId=planCard.dataset.planOpen;save();render();setView("detail");window.scrollTo({top:0})}
+    });
+    document.querySelectorAll("[data-view]").forEach(button=>button.addEventListener("click",()=>setView(button.dataset.view)));
+    els.planSelect.addEventListener("change",()=>{state.activeId=els.planSelect.value;commit()});
+    function addPlan(){const p=emptyPlan();state.plans.push(p);state.activeId=p.id;commit("已新建计划");setView("detail")}
+    document.getElementById("newPlan").addEventListener("click",addPlan);document.getElementById("emptyNew").addEventListener("click",addPlan);document.getElementById("overviewNew").addEventListener("click",addPlan);document.getElementById("overviewEmptyNew").addEventListener("click",addPlan);
+    document.getElementById("deletePlan").addEventListener("click",()=>{const p=activePlan();if(!p||!confirm(`确定删除“${p.名称}”吗？`))return;state.plans=state.plans.filter(x=>x.id!==p.id);state.activeId=state.plans[0]?.id||null;commit("计划已删除")});
+    document.getElementById("clearPlan").addEventListener("click",()=>{const old=activePlan();if(!old||!confirm("确定清空当前计划的收支、还款和备注吗？"))return;const fresh=emptyPlan();fresh.id=old.id;fresh.名称=old.名称;state.plans[state.plans.findIndex(x=>x.id===old.id)]=fresh;commit("已清空当前计划")});
+    function openDialog(mode){
+      const exporting=mode==="export";els.dialogTitle.textContent=exporting?"导出全部计划":"导入计划 JSON";els.jsonText.value=exporting?JSON.stringify({version:1,activeId:state.activeId,plans:state.plans},null,2):"";els.jsonText.readOnly=exporting;els.dialogHint.textContent=exporting?"复制并妥善保存这段 JSON，里面包含你的全部计划。":"粘贴此前导出的 JSON。导入后会替换当前全部计划。";els.copyJson.classList.toggle("hidden",!exporting);els.confirmImport.classList.toggle("hidden",exporting);els.dataDialog.showModal();
+    }
+    document.getElementById("exportData").addEventListener("click",()=>openDialog("export"));document.getElementById("importData").addEventListener("click",()=>openDialog("import"));document.getElementById("closeDialog").addEventListener("click",()=>els.dataDialog.close());
+    els.copyJson.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(els.jsonText.value);toast("已复制备份 JSON")}catch(_){els.jsonText.select();document.execCommand("copy");toast("已复制备份 JSON")}});
+    els.confirmImport.addEventListener("click",()=>{try{const parsed=JSON.parse(els.jsonText.value);const incoming=Array.isArray(parsed?.plans)?parsed:parsed?.内置示例计划?{activeId:parsed.内置示例计划.id,plans:[parsed.内置示例计划]}:Array.isArray(parsed)?{plans:parsed}:null;if(!incoming)throw new Error();if(!confirm("导入会替换当前全部计划，确定继续吗？"))return;state=normalizeState(incoming);save();els.dataDialog.close();render();toast("导入成功")}catch(_){toast("JSON 格式不正确")}});
+    render();setView("overview");
+    if("serviceWorker"in navigator&&location.protocol!=="file:")window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+    window.__savingsApp={calculate,getState:()=>clone(state)};
+  })();
+  </script>
+</body>
+</html>

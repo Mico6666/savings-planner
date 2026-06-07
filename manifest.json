@@ -1,0 +1,20 @@
+{
+  "name": "通用攒钱计划",
+  "short_name": "攒钱计划",
+  "description": "通用攒钱计划与现金流预测工具",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f7f1e7",
+  "theme_color": "#f3eadb",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%23b77436'/%3E%3Ccircle cx='256' cy='256' r='154' fill='%23fff8ed'/%3E%3Cpath d='M258 142v228M198 198h86a43 43 0 0 1 0 86h-57a43 43 0 0 0 0 86h88' fill='none' stroke='%23b77436' stroke-width='34' stroke-linecap='round'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
