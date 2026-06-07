@@ -19,7 +19,7 @@
 
 
 ```
-[https://mico6666.github.io/savings-planner/]
+https://mico6666.github.io/savings-planner/
 ```
 
 手机浏览器打开后，可通过「分享 → 添加到主屏幕」像 App 一样使用。
